@@ -4,6 +4,7 @@ import com.example.data.ui.feature.categories.TypeCategories
 import com.example.data.ui.feature.categories.dto.request.CreateCategoriesRequest
 import com.example.data.ui.feature.categories.dto.CategoriesDto
 import com.example.data.ui.feature.categories.dto.response.CategoriesTransactionsResponse
+import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
 import retrofit2.Call
 import retrofit2.http.Body
@@ -16,19 +17,24 @@ import retrofit2.http.Query
 
 interface CategoriesApiService {
 
+    @WithAuthorization
     @GET("categories")
-    fun getCategories(@Query("type") type: TypeCategories?): Call<PagedResponse<List<CategoriesDto>>>
+    fun getCategories(@Query("type") type: TypeCategories?): PagedResponse<List<CategoriesDto>>
 
+    @WithAuthorization
     @POST("categories")
-    fun postCategories(@Body request: CreateCategoriesRequest): Call<PagedResponse<CategoriesDto>>
+    fun postCategories(@Body request: CreateCategoriesRequest): PagedResponse<CategoriesDto>
 
-    @PUT("categories/:id")
+    @WithAuthorization
+    @PUT("categories/{id}")
     fun putCategories(@Body request: CreateCategoriesRequest, @Path("id") id: Int)
 
-    @DELETE("categories/:id")
-    fun deleteCategories(@Path("id") id: Int): Call<PagedResponse<Nothing?>>
+    @WithAuthorization
+    @DELETE("categories/{id}")
+    fun deleteCategories(@Path("id") id: Int): PagedResponse<Nothing?>
 
-    @GET("categories/:id/transactions")
-    fun getCategoriesTransactions(@Path("id") id: Int): Call<PagedResponse<CategoriesTransactionsResponse>>
+    @WithAuthorization
+    @GET("categories/{id}/transactions")
+    fun getCategoriesTransactions(@Path("id") id: Int): PagedResponse<CategoriesTransactionsResponse>
 
 }

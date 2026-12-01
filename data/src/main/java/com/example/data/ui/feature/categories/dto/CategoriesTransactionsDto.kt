@@ -17,5 +17,7 @@ data class CategoriesTransactionsDto(
     val time: String,
     @SerialName("created_at") val createdAt: String,
     @SerialName("updated_at") val updatedAt: String,
-    @SerialName("category_name") val categoryName: String
-)
+    @SerialName("category_name") val categoryName: String,
+    @SerialName("category_icon") val categoryIcon: String,
+    @SerialName("category_color") val categoryColor: String
+){}

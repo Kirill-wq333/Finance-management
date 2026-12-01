@@ -5,6 +5,7 @@ data class RegisterRequest(
     val email: String,
     val password: String,
     val confirmPassword: String,
-    val phone: String,
-    val dateOfBirth: String
+    val phone: String? = null,
+    val dateOfBirth: String? = null,
+    val username: String? = null
 )

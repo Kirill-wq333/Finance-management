@@ -1,6 +1,10 @@
 package com.example.data.ui.feature.categories
 
-object TypeCategories {
-    val EXPENSE = "expense"
-    val INCOME = "income"
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class TypeCategories {
+    @SerialName("expense") EXPENSE,
+    @SerialName("income") INCOME
 }

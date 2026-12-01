@@ -17,7 +17,7 @@ interface ProfileApiService {
 
     @WithAuthorization
     @GET("profile")
-    fun getProfile(): Call<PagedResponse<UserMeDto>>
+    fun getProfile(): PagedResponse<UserMeDto>
 
     @WithAuthorization
     @PUT("profile")
@@ -25,9 +25,9 @@ interface ProfileApiService {
 
     @WithAuthorization
     @POST("profile/change-password")
-    fun postProfile(@Body request: ChangePasswordRequest): Call<PagedResponse<Nothing?>>
+    fun postProfile(@Body request: ChangePasswordRequest): PagedResponse<Nothing?>
 
     @WithAuthorization
     @POST("profile/avatar")
-    fun postProfileAvatar(@Body request: ProfileAvatarRequest): Call<PagedResponse<ProfileAvatarResponse>>
+    fun postProfileAvatar(@Body request: ProfileAvatarRequest): PagedResponse<ProfileAvatarResponse>
 }

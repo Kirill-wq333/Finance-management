@@ -28,33 +28,33 @@ import retrofit2.http.PUT
 interface AuthApiServices {
 
     @POST("auth/register")
-    suspend fun postRegister(@Body request: RegisterRequest): Call<PagedResponse<AuthResponse>>
+    suspend fun postRegister(@Body request: RegisterRequest): PagedResponse<AuthResponse>
 
     @POST("auth/login")
-    suspend fun postLogin(@Body request: LoginRequest): Call<PagedResponse<AuthResponse>>
+    suspend fun postLogin(@Body request: LoginRequest): PagedResponse<AuthResponse>
 
     @POST("auth/social")
-    suspend fun postSocial(@Body request: SocialRequest): Call<PagedResponse<SocialResponse>>
+    suspend fun postSocial(@Body request: SocialRequest): PagedResponse<SocialResponse>
 
     @POST("auth/verify-pin")
-    suspend fun postVerifyPin(@Body request: VerifyPinRequest): Call<PagedResponse<VerifyPinResponse>>
+    suspend fun postVerifyPin(@Body request: VerifyPinRequest): PagedResponse<VerifyPinResponse>
 
     @POST("auth/fingerprint/verify")
-    suspend fun postFingerprintVerify(@Body request: FingerprintVerifyRequest): Call<PagedResponse<FingerprintVerifyResponse>>
+    suspend fun postFingerprintVerify(@Body request: FingerprintVerifyRequest): PagedResponse<FingerprintVerifyResponse>
 
     @POST("auth/forgot-password")
-    suspend fun postForgotPassword(@Body request: ForgotPasswordRequest): Call<PagedResponse<ForgotPasswordResponse>>
+    suspend fun postForgotPassword(@Body request: ForgotPasswordRequest): PagedResponse<ForgotPasswordResponse>
 
     @POST("auth/reset-password")
-    suspend fun postResetPassword(@Body request: ResetPasswordRequest): Call<PagedResponse<Nothing?>>
+    suspend fun postResetPassword(@Body request: ResetPasswordRequest): PagedResponse<Nothing?>
 
     @WithAuthorization
     @POST("auth/set-pin")
-    suspend fun postSetPin(@Body request: SetPinRequest): Call<PagedResponse<Nothing?>>
+    suspend fun postSetPin(@Body request: SetPinRequest): PagedResponse<Nothing?>
 
     @WithAuthorization
     @PUT("auth/update-pin")
-    suspend fun putUpdatePin(@Body request: UpdatePinRequest): Call<PagedResponse<Nothing?>>
+    suspend fun putUpdatePin(@Body request: UpdatePinRequest): PagedResponse<Nothing?>
 
     @WithAuthorization
     @POST("auth/fingerprint/setup")
@@ -62,6 +62,6 @@ interface AuthApiServices {
 
     @WithAuthorization
     @GET("auth/me")
-    suspend fun getMe(): Call<PagedResponse<UserMeDto>>
+    suspend fun getMe(): PagedResponse<UserMeDto>
 
 }
