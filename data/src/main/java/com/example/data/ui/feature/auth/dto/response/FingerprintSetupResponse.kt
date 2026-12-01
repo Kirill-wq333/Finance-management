@@ -1,11 +1,17 @@
 package com.example.data.ui.feature.auth.dto.response
 
-data class FingerprintSetupResponse(
-    val success: Boolean,
-    val message: String,
-    val data: FingerprintSetup
-)
+import com.example.domain.ui.feature.auth.model.FingerprintSetup
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
-data class FingerprintSetup(
-    val fingerprintEnabled: Boolean
-)
+@Serializable
+data class FingerprintSetupResponse(
+    @SerialName("fingerprint_enabled") val fingerprintEnabled: Boolean
+){
+    companion object{
+        fun FingerprintSetupResponse.toFingerprintSetup(): FingerprintSetup =
+            FingerprintSetup(
+                fingerprintEnabled = fingerprintEnabled
+            )
+    }
+}
