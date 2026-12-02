@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CategoriesDto(
     val id: Long,
-    @SerialName("user_id") val userId: Long,
+    @SerialName("user_id") val userId: Int,
     val name: String,
     val icon: String,
     val color: String,

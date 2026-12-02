@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -17,7 +18,7 @@ data class AppPreferences(
     val isOnboardingCompleted: Boolean = false,
     val isLoggedIn: Boolean = false,
     val userToken: String? = null,
-    val userId: Long? = null
+    val userId: Int? = null
 )
 
 class AppPreferencesImpl @Inject constructor(
@@ -27,7 +28,7 @@ class AppPreferencesImpl @Inject constructor(
         val IS_ONBOARDING_COMPLETED = booleanPreferencesKey("is_onboarding_completed")
         val IS_LOGGED_IN = booleanPreferencesKey("is_logged_in")
         val USER_TOKEN = stringPreferencesKey("user_token")
-        val USER_ID = longPreferencesKey("user_id")
+        val USER_ID = intPreferencesKey("user_id")
         val CART_ITEMS = stringSetPreferencesKey("cart_items")
     }
 
@@ -40,25 +41,6 @@ class AppPreferencesImpl @Inject constructor(
                 userId = preferences[USER_ID]
             )
         }
-
-    suspend fun setCartItems(productIds: Set<Long>) {
-        val stringSet = productIds.map { it.toString() }.toSet()
-        dataStore.edit { preferences ->
-            preferences[CART_ITEMS] = stringSet
-        }
-    }
-
-    suspend fun getCartItems(): Set<Long> {
-        val stringSet = dataStore.data.first()[CART_ITEMS] ?: emptySet()
-        val longSet = stringSet.mapNotNull { it.toLongOrNull() }.toSet()
-        return longSet
-    }
-
-//    suspend fun clearCartItems() {
-//        dataStore.edit { preferences ->
-//            preferences.remove(CART_ITEMS)
-//        }
-//    }
 
     suspend fun getAppPreferences(): AppPreferences {
         val prefs = dataStore.data.first()
