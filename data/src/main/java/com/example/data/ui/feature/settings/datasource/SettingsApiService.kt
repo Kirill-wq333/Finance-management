@@ -8,6 +8,7 @@ import com.example.data.ui.feature.settings.dto.request.UpdateSettingsRequest
 import com.example.data.ui.feature.settings.dto.response.DeleteRequestResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -26,7 +27,7 @@ interface SettingsApiService {
 
     @WithAuthorization
     @DELETE("settings/account")
-    fun deleteSettings(@Body request: DeleteAccountRequest): PagedResponse<Nothing?>
+    fun deleteSettings(@Body request: DeleteAccountRequest): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @POST("settings/account/delete-request")
@@ -34,11 +35,11 @@ interface SettingsApiService {
 
     @WithAuthorization
     @POST("settings/account/confirm")
-    fun postAccountConfirm(@Body request: ConfirmRequest): PagedResponse<Nothing?>
+    fun postAccountConfirm(@Body request: ConfirmRequest): PagedResponseNull<Nothing?>
 
 
     @WithAuthorization
     @POST("settings/account/cancel")
-    fun postAccountCancel(@Body request: ConfirmRequest): PagedResponse<Nothing?>
+    fun postAccountCancel(@Body request: ConfirmRequest): PagedResponseNull<Nothing?>
 
 }

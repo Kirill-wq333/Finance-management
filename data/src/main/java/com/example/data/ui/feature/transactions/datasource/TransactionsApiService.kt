@@ -7,6 +7,7 @@ import com.example.data.ui.feature.transactions.dto.request.UpdatedTransactionsR
 import com.example.data.ui.feature.transactions.dto.response.TransactionsResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -46,5 +47,5 @@ interface TransactionsApiService {
 
     @WithAuthorization
     @DELETE("transactions/{id}")
-    fun deleteTransactions(@Path("id") id: Int): PagedResponse<Nothing?>
+    fun deleteTransactions(@Path("id") id: Int): PagedResponseNull<Nothing?>
 }

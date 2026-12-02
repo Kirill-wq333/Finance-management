@@ -13,13 +13,13 @@ interface AccountsApiSource {
 
     @WithAuthorization
     @GET("accounts/summary")
-    fun getAccountsSummary(): Call<PagedResponse<AccountsSummaryResponse>>
+    fun getAccountsSummary(): PagedResponse<AccountsSummaryResponse>
 
     @WithAuthorization
     @GET("accounts")
-    fun getAccounts(): Call<PagedResponse<List<AccountsDto>>>
+    fun getAccounts(): PagedResponse<List<AccountsDto>>
 
     @WithAuthorization
     @GET("accounts")
-    fun postAccounts(@Body request: AccountsRequest): Call<PagedResponse<AccountsDto>>
+    fun postAccounts(@Body request: AccountsRequest): PagedResponse<AccountsDto>
 }

@@ -5,6 +5,7 @@ import com.example.data.ui.feature.goals.dto.request.CreateGoalsRequest
 import com.example.data.ui.feature.goals.dto.request.GoalsContributeRequest
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -31,7 +32,7 @@ interface GoalsApiService {
 
     @WithAuthorization
     @DELETE("goals/{id}")
-    fun deleteGoals(@Path("id") id: Int): PagedResponse<Nothing?>
+    fun deleteGoals(@Path("id") id: Int): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @POST("goals/{id}/contribute")

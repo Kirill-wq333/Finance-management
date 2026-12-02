@@ -6,6 +6,7 @@ import com.example.data.ui.feature.categories.dto.CategoriesDto
 import com.example.data.ui.feature.categories.dto.response.CategoriesTransactionsResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -31,7 +32,7 @@ interface CategoriesApiService {
 
     @WithAuthorization
     @DELETE("categories/{id}")
-    fun deleteCategories(@Path("id") id: Int): PagedResponse<Nothing?>
+    fun deleteCategories(@Path("id") id: Int): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @GET("categories/{id}/transactions")

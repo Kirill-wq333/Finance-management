@@ -19,6 +19,7 @@ import com.example.data.ui.feature.auth.dto.response.SocialResponse
 import com.example.data.ui.feature.auth.dto.response.VerifyPinResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -46,15 +47,15 @@ interface AuthApiServices {
     suspend fun postForgotPassword(@Body request: ForgotPasswordRequest): PagedResponse<ForgotPasswordResponse>
 
     @POST("auth/reset-password")
-    suspend fun postResetPassword(@Body request: ResetPasswordRequest): PagedResponse<Nothing?>
+    suspend fun postResetPassword(@Body request: ResetPasswordRequest): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @POST("auth/set-pin")
-    suspend fun postSetPin(@Body request: SetPinRequest): PagedResponse<Nothing?>
+    suspend fun postSetPin(@Body request: SetPinRequest): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @PUT("auth/update-pin")
-    suspend fun putUpdatePin(@Body request: UpdatePinRequest): PagedResponse<Nothing?>
+    suspend fun putUpdatePin(@Body request: UpdatePinRequest): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @POST("auth/fingerprint/setup")

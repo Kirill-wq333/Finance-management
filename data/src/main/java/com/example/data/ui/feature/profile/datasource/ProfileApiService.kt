@@ -7,6 +7,7 @@ import com.example.data.ui.feature.profile.dto.request.ProfilePutRequest
 import com.example.data.ui.feature.profile.dto.response.ProfileAvatarResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
+import com.example.domain.ui.utils.PagedResponseNull
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -25,7 +26,7 @@ interface ProfileApiService {
 
     @WithAuthorization
     @POST("profile/change-password")
-    fun postProfile(@Body request: ChangePasswordRequest): PagedResponse<Nothing?>
+    fun postProfile(@Body request: ChangePasswordRequest): PagedResponseNull<Nothing?>
 
     @WithAuthorization
     @POST("profile/avatar")
