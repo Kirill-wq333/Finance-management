@@ -5,7 +5,6 @@ import com.example.data.ui.feature.accounts.dto.request.AccountsRequest
 import com.example.data.ui.feature.accounts.dto.response.AccountsSummaryResponse
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
-import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
 

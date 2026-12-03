@@ -1,7 +1,15 @@
 package com.example.financemanagement.ui.presentation.feature.shared.statistics
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -28,8 +36,6 @@ import androidx.compose.ui.unit.sp
 import com.example.financemanagement.R
 import com.example.financemanagement.ui.presentation.feature.shared.charts.BarGroup
 import com.example.financemanagement.ui.presentation.feature.shared.charts.BarValue
-import com.example.financemanagement.ui.presentation.feature.shared.charts.CategoryDonutChart
-import com.example.financemanagement.ui.presentation.feature.shared.charts.CategorySlice
 import com.example.financemanagement.ui.presentation.feature.shared.charts.WeeklyBarChart
 import com.example.financemanagement.ui.theme.FinanceManagementTheme
 import com.example.financemanagement.ui.theme.FinanceTheme
@@ -109,13 +115,6 @@ private fun ChartsDashboardPreview() {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("Spending by Category", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(16.dp))
-                        CategoryDonutChart(
-                            slices = listOf(
-                                CategorySlice("Groceries", 10f, Color(0xFF1E3A8A)),
-                                CategorySlice("Food",      11f, Color(0xFF60A5FA)),
-                                CategorySlice("Others",    79f, Color(0xFF3B82F6))
-                            )
-                        )
                     }
                 }
 

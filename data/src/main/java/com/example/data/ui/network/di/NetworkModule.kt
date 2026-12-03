@@ -1,8 +1,6 @@
 package com.example.data.ui.network.di
 
 import android.content.Context
-import android.content.pm.ApplicationInfo
-import android.util.Log
 import com.chuckerteam.chucker.api.ChuckerInterceptor
 import com.example.data.ui.network.interceptor.AuthTokenInterceptor
 import com.example.data.ui.storage.tokenprovider.TokenProvider

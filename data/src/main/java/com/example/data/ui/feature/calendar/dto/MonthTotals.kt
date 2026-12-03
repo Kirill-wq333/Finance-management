@@ -1,7 +1,7 @@
 package com.example.data.ui.feature.calendar.dto
 
-import com.example.domain.ui.feature.calendar.model.MonthTotals as DomainMonthTotals
 import kotlinx.serialization.Serializable
+import com.example.domain.ui.feature.calendar.model.MonthTotals as DomainMonthTotals
 
 @Serializable
 data class MonthTotals(

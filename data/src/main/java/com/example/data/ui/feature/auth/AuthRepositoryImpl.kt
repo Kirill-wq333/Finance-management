@@ -1,6 +1,5 @@
 package com.example.data.ui.feature.auth
 
-import android.content.SharedPreferences
 import com.example.data.ui.feature.auth.datasource.AuthApiServices
 import com.example.data.ui.feature.auth.dto.UserMeDto.Companion.toUserMe
 import com.example.data.ui.feature.auth.dto.request.FingerprintSetupRequest
@@ -19,7 +18,6 @@ import com.example.data.ui.feature.auth.dto.response.FingerprintVerifyResponse.C
 import com.example.data.ui.feature.auth.dto.response.ForgotPasswordResponse.Companion.toForgotPassword
 import com.example.data.ui.feature.auth.dto.response.SocialResponse.Companion.toSocialResult
 import com.example.data.ui.feature.auth.dto.response.VerifyPinResponse.Companion.toVerifyPin
-import com.example.data.ui.storage.preferences.AppPreferencesImpl
 import com.example.data.ui.storage.tokenprovider.TokenProvider
 import com.example.domain.ui.feature.auth.model.FingerprintSetup
 import com.example.domain.ui.feature.auth.model.ForgotPassword

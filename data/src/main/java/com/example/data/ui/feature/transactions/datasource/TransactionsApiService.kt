@@ -8,12 +8,11 @@ import com.example.data.ui.feature.transactions.dto.response.TransactionsRespons
 import com.example.data.ui.network.annotation.WithAuthorization
 import com.example.domain.ui.utils.PagedResponse
 import com.example.domain.ui.utils.PagedResponseNull
-import retrofit2.Call
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
-import retrofit2.http.DELETE
 import retrofit2.http.Path
 import retrofit2.http.Query
 

@@ -1,9 +1,9 @@
 package com.example.domain.ui.feature.support.repository
 
-import com.example.domain.ui.feature.support.model.ChatsList
 import com.example.domain.ui.feature.support.model.Chat
 import com.example.domain.ui.feature.support.model.ChatDetail
 import com.example.domain.ui.feature.support.model.ChatMessageResult
+import com.example.domain.ui.feature.support.model.ChatsList
 import com.example.domain.ui.feature.support.model.Contact
 import com.example.domain.ui.feature.support.model.Faq
 import com.example.domain.ui.feature.support.model.SupportTicket

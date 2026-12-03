@@ -2,7 +2,6 @@ package com.example.financemanagement.ui.presentation.navigation
 
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
-import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.Shader
 import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
@@ -37,6 +36,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.financemanagement.R
+import android.graphics.RenderEffect as AndroidRenderEffect
 
 @Preview
 @Composable

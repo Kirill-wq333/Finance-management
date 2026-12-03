@@ -1,6 +1,5 @@
 package com.example.data.ui.core
 
-import android.content.SharedPreferences
 import com.example.data.ui.feature.accounts.AccountsRepositoryImpl
 import com.example.data.ui.feature.accounts.datasource.AccountsApiSource
 import com.example.data.ui.feature.analytics.AnalyticsRepositoryImpl
@@ -23,7 +22,6 @@ import com.example.data.ui.feature.support.SupportRepositoryImpl
 import com.example.data.ui.feature.support.datasource.SupportApiService
 import com.example.data.ui.feature.transactions.TransactionsRepositoryImpl
 import com.example.data.ui.feature.transactions.datasource.TransactionsApiService
-import com.example.data.ui.storage.preferences.AppPreferencesImpl
 import com.example.data.ui.storage.tokenprovider.TokenProvider
 import dagger.Module
 import dagger.Provides

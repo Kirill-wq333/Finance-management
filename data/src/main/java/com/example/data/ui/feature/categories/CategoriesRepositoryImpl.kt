@@ -1,6 +1,5 @@
 package com.example.data.ui.feature.categories
 
-import com.example.data.ui.feature.categories.TypeCategories
 import com.example.data.ui.feature.categories.datasource.CategoriesApiService
 import com.example.data.ui.feature.categories.dto.CategoriesDto.Companion.toCategory
 import com.example.data.ui.feature.categories.dto.request.CreateCategoriesRequest

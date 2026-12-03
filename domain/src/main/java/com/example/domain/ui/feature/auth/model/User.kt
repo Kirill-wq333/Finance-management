@@ -1,9 +1,5 @@
 package com.example.domain.ui.feature.auth.model
 
-import kotlinx.serialization.InternalSerializationApi
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-
 
 data class User(
     val id: Int,
