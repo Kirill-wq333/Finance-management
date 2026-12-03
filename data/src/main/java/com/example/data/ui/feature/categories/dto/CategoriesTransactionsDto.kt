@@ -1,5 +1,6 @@
 package com.example.data.ui.feature.categories.dto
 
+import com.example.domain.ui.feature.categories.model.CategoryTransaction
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -20,4 +21,25 @@ data class CategoriesTransactionsDto(
     @SerialName("category_name") val categoryName: String,
     @SerialName("category_icon") val categoryIcon: String,
     @SerialName("category_color") val categoryColor: String
-){}
+){
+    companion object {
+        fun CategoriesTransactionsDto.toCategoryTransaction(): CategoryTransaction =
+            CategoryTransaction(
+                id = id.toLong(),
+                userId = userId.toLong(),
+                accountId = accountId.toLong(),
+                categoryId = categoryId.toLong(),
+                type = type,
+                amount = amount,
+                title = title,
+                note = note,
+                date = date,
+                time = time,
+                createdAt = createdAt,
+                updatedAt = updatedAt,
+                categoryName = categoryName,
+                categoryIcon = categoryIcon,
+                categoryColor = categoryColor
+            )
+    }
+}

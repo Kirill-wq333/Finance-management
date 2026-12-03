@@ -1,5 +1,6 @@
 package com.example.data.ui.feature.settings.dto
 
+import com.example.domain.ui.feature.settings.model.Settings
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -22,4 +23,27 @@ data class SettingsDto(
     @SerialName("budget_notifications") val budgetNotification: Boolean,
     @SerialName("low_balance_alert") val lowBalanceAlert: Boolean,
     @SerialName("updated_at") val updatedAt: String
-)
+) {
+    companion object {
+        fun SettingsDto.toSettings(): Settings =
+            Settings(
+                userId = userId.toLong(),
+                pushNotifications = pushNotifications,
+                emailNotifications = emailNotifications,
+                biometricLogin = biometricLogin,
+                monthlyReports = monthlyReports,
+                currency = currency,
+                language = language,
+                theme = theme,
+                generalNotification = generalNotification,
+                sound = sound,
+                soundCall = soundCall,
+                vibrate = vibrate,
+                transactionUpdate = transactionUpdate,
+                expenseReminder = expenseReminder,
+                budgetNotifications = budgetNotification,
+                lowBalanceAlerts = lowBalanceAlert,
+                updatedAt = updatedAt
+            )
+    }
+}
