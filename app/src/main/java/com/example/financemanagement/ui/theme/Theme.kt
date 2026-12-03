@@ -32,9 +32,9 @@ private val LightColorScheme = lightColorScheme(
     primaryContainer = FinanceTheme.lightGreen,
     onPrimaryContainer = FinanceTheme.lettersAndIcons,
     background = Color.White,
+    onBackground = FinanceTheme.backLightMode,
     tertiary = FinanceTheme.greenBar,
     onTertiary = Color(0xFF363130),
-    surface = FinanceTheme.oceanBlueBtn,
     outline = FinanceTheme.lettersAndIcons,
     outlineVariant = FinanceTheme.lettersAndIcons
 )
@@ -45,9 +45,9 @@ private val DarkColorScheme = darkColorScheme(
     primaryContainer = FinanceTheme.greenBar,
     onPrimaryContainer = FinanceTheme.greenBar,
     background = FinanceTheme.backDarkMode,
+    onBackground = FinanceTheme.lettersAndIcons,
     tertiary = FinanceTheme.backLightMode,
     onTertiary = FinanceTheme.backLightMode,
-    surface = FinanceTheme.oceanBlueBtn,
     outline = FinanceTheme.lightGreen,
     outlineVariant = FinanceTheme.backLightMode
 )

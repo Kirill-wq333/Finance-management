@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.financemanagement.R
 import com.example.financemanagement.ui.theme.FinanceManagementTheme
+import com.example.financemanagement.ui.theme.FinanceTheme
 
 @Preview
 @Composable
@@ -50,14 +51,14 @@ fun CheckBoxItem(
             .clickable(onClick = onSelected)
             .border(
                 width = 1.64.dp,
-                color = colorScheme.onSurface,
+                color = FinanceTheme.oceanBlueBtn,
                 shape = RoundedCornerShape(4.dp)
             )
     ) {
         Icon(
             imageVector = ImageVector.vectorResource(R.drawable.ic_check),
             contentDescription = null,
-            tint = if (isSelected) colorScheme.onSurface else Color.Transparent,
+            tint = if (isSelected) FinanceTheme.oceanBlueBtn else Color.Transparent,
             modifier = Modifier
                 .padding(
                     top = 4.91.dp,

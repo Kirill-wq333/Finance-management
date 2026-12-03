@@ -34,8 +34,6 @@ import javax.inject.Inject
 class AuthRepositoryImpl @Inject constructor(
     private val apiServices: AuthApiServices,
     private val tokenProvider: TokenProvider,
-    private val appPreferences: AppPreferencesImpl,
-    private val sharedPreferences: SharedPreferences
 ) : AuthRepository {
 
     override suspend fun register(

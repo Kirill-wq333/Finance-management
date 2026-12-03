@@ -1,5 +1,7 @@
 package com.example.data.ui.feature.accounts.dto.response
 
+import com.example.data.ui.feature.accounts.dto.response.Goals.Companion.toGoalSummary
+import com.example.data.ui.feature.accounts.dto.response.SavingsOnGoals.Companion.toSavingsOnGoals
 import com.example.domain.ui.feature.accounts.model.AccountSummary
 import com.example.domain.ui.feature.accounts.model.GoalSummary
 import com.example.domain.ui.feature.accounts.model.SavingsOnGoals as DomainSavingsOnGoals

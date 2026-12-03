@@ -1,7 +1,6 @@
 plugins {
-    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.androidLibrary)
     alias(libs.plugins.kotlinAndroid)
-    alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlin.serialization)
     kotlin("kapt")
 }
@@ -11,7 +10,6 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.domain"
         minSdk = 24
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -31,9 +29,6 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
-    }
-    buildFeatures {
-        compose = true
     }
 }
 
