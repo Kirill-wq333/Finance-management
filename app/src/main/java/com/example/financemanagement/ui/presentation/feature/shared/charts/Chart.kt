@@ -18,10 +18,10 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.ui.feature.goals.dto.GoalsDto
-import com.example.financemanagement.ui.theme.montserrat
+import com.example.domain.ui.feature.analytics.model.CategoryStat
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.core.graphics.toColorInt
 
 data class PieSegment(
     val label: String,
@@ -43,17 +43,50 @@ fun MyChartScreen() {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        SemiCirclePieChart(segments = chartData)
+        SemiCirclePieChart(
+            items = listOf(
+                CategoryStat(
+                    id = 1,
+                    name = "Groceries",
+                    icon = "groceries",
+                    color = "#1E3A8A",
+                    count = 5,
+                    total = 500,
+                    percent = 10
+                ),
+                CategoryStat(
+                    id = 2,
+                    name = "Food",
+                    icon = "food",
+                    color = "#60A5FA",
+                    count = 8,
+                    total = 550,
+                    percent = 11
+                ),
+                CategoryStat(
+                    id = 3,
+                    name = "Others",
+                    icon = "category",
+                    color = "#3B82F6",
+                    count = 25,
+                    total = 3950,
+                    percent = 79
+                )
+            )
+        )
     }
 }
 
 @Composable
 fun SemiCirclePieChart(
-    segments: List<PieSegment>,
+    items: List<CategoryStat>,                         // ← доменная модель
     modifier: Modifier = Modifier
 ) {
     val textMeasurer = rememberTextMeasurer()
-    val totalValue = segments.sumOf { it.value.toDouble() }.toFloat()
+
+    // Считаем общую сумму для расчёта процентов
+    val totalValue = items.sumOf { it.total.toDouble() }.toFloat()
+    if (totalValue <= 0f) return
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -67,22 +100,30 @@ fun SemiCirclePieChart(
             contentAlignment = Alignment.BottomCenter
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val strokeWidth = 6.dp.toPx() // Толщина белых разделителей
+                val strokeWidth = 6.dp.toPx()
                 val radius = size.width / 2.5f
                 val center = Offset(size.width / 2, size.height)
 
-                // Ограничиваем размер квадрата для отрисовки
                 val arcSize = Size(radius * 2, radius * 2)
                 val topLeft = Offset(center.x - radius, center.y - radius)
 
-                var startAngle = 180f // Начинаем с левого края (180 градусов)
+                var startAngle = 180f
 
-                segments.forEachIndexed { index, segment ->
-                    val sweepAngle = (segment.value / totalValue) * 180f
+                items.forEachIndexed { index, item ->
+                    // Высчитываем процент для этого сегмента
+                    val percent = (item.total.toFloat() / totalValue) * 100f
+                    val sweepAngle = (percent / 100f) * 180f
+
+                    // Конвертируем HEX-строку в Color
+                    val segmentColor = try {
+                        Color(item.color.toColorInt())
+                    } catch (_: Exception) {
+                        Color.Gray    // fallback если HEX невалидный
+                    }
 
                     // 1. Рисуем цветной сектор
                     drawArc(
-                        color = segment.color,
+                        color = segmentColor,
                         startAngle = startAngle,
                         sweepAngle = sweepAngle,
                         useCenter = true,
@@ -90,9 +131,8 @@ fun SemiCirclePieChart(
                         size = arcSize
                     )
 
-                    // 2. Рисуем белый разделитель (поверх сектора)
-                    // Добавляем проверку: рисуем линию только если это НЕ последний сектор
-                    if (index < segments.size - 1 && sweepAngle > 0) {
+                    // 2. Белый разделитель (кроме последнего сегмента)
+                    if (index < items.size - 1 && sweepAngle > 0) {
                         val endAngleRad = Math.toRadians((startAngle + sweepAngle).toDouble())
                         val endX = center.x + radius * cos(endAngleRad).toFloat()
                         val endY = center.y + radius * sin(endAngleRad).toFloat()
@@ -105,8 +145,8 @@ fun SemiCirclePieChart(
                         )
                     }
 
-                    // 3. Рисуем текст (проценты) внутри сектора
-                    if (segment.value > 0) {
+                    // 3. Текст процентов внутри сектора
+                    if (item.total > 0) {
                         val midAngle = startAngle + sweepAngle / 2
                         val midAngleRad = Math.toRadians(midAngle.toDouble())
 
@@ -115,7 +155,7 @@ fun SemiCirclePieChart(
                         val textY = center.y + textRadius * sin(midAngleRad).toFloat()
 
                         val textLayout = textMeasurer.measure(
-                            text = "${segment.value.toInt()}%",
+                            text = "${percent.toInt()}%",
                             style = TextStyle(
                                 color = Color.White,
                                 fontSize = 16.sp,
@@ -145,17 +185,23 @@ fun SemiCirclePieChart(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            segments.forEachIndexed { index, segment ->
+            items.forEachIndexed { index, item ->
+                val legendColor = try {
+                    Color(item.color.toColorInt())
+                } catch (_: Exception) {
+                    Color.Gray
+                }
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // Цветной кружок
                     Box(
                         modifier = Modifier
                             .size(10.dp)
-                            .background(segment.color, CircleShape)
+                            .background(legendColor, CircleShape)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = segment.label,
+                        text = item.name,    // ← name из CategoryStat
                         style = TextStyle(
                             fontSize = 14.sp,
                             color = Color.DarkGray,
@@ -163,8 +209,7 @@ fun SemiCirclePieChart(
                         )
                     )
                 }
-                // Отступ между элементами легенды
-                if (index < segments.size - 1) {
+                if (index < items.size - 1) {
                     Spacer(modifier = Modifier.width(24.dp))
                 }
             }

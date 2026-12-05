@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -33,10 +34,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.domain.ui.feature.analytics.model.WeekItem
 import com.example.financemanagement.R
 import com.example.financemanagement.ui.presentation.feature.shared.charts.BarGroup
 import com.example.financemanagement.ui.presentation.feature.shared.charts.BarValue
 import com.example.financemanagement.ui.presentation.feature.shared.charts.WeeklyBarChart
+import com.example.financemanagement.ui.theme.FinanceMTypography
 import com.example.financemanagement.ui.theme.FinanceManagementTheme
 import com.example.financemanagement.ui.theme.FinanceTheme
 
@@ -90,16 +93,10 @@ private fun ChartsDashboardPreview() {
                         Spacer(Modifier.height(16.dp))
                         WeeklyBarChart(
                             data = listOf(
-                                BarGroup(
-                                    "1st W",
-                                    listOf(
-                                        BarValue(2000f, Color(0xFF10B981)),
-                                        BarValue(1000f, Color(0xFF3B82F6))
-                                    )
-                                ),
-                                BarGroup("2nd W", listOf(BarValue(4000f, Color(0xFF10B981)), BarValue(1000f, Color(0xFF3B82F6)))),
-                                BarGroup("3rd W", listOf(BarValue(7000f, Color(0xFF10B981)), BarValue(2000f, Color(0xFF3B82F6)))),
-                                BarGroup("4th W", listOf(BarValue(5000f, Color(0xFF10B981)), BarValue(3000f, Color(0xFF3B82F6))))
+                                WeekItem("1st W", income = 2000.0, expense = 1000.0, net = 1000.0),
+                                WeekItem("2nd W", income = 4000.0, expense = 1000.0, net = 3000.0),
+                                WeekItem("3rd W", income = 7000.0, expense = 2000.0, net = 5000.0),
+                                WeekItem("4th W", income = 5000.0, expense = 3000.0, net = 2000.0)
                             )
                         )
                     }
@@ -129,30 +126,15 @@ private fun ChartsDashboardPreview() {
                         Text("Savings On Goals", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(16.dp))
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxSize(),
                             horizontalArrangement = Arrangement.SpaceEvenly,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             SavingsGoalRing(
                                 title = "Travel",
                                 percent = 30,
-                                icon = ImageVector.vectorResource(R.drawable.ic_category_navigation),
-                                bgColor = Color(0xFF60A5FA),
-                                modifier = Modifier.size(100.dp)
-                            )
-                            SavingsGoalRing(
-                                title = "Car",
-                                percent = 50,
-                                icon = ImageVector.vectorResource(R.drawable.ic_category_navigation),
-                                bgColor = Color(0xFF3B82F6),
-                                modifier = Modifier.size(100.dp)
-                            )
-                            SavingsGoalRing(
-                                title = "Vacation",
-                                percent = 17,
-                                icon = ImageVector.vectorResource(R.drawable.ic_category_navigation),
-                                bgColor = Color(0xFF1E3A8A),
-                                modifier = Modifier.size(100.dp)
+                                icon = ImageVector.vectorResource(R.drawable.ic_car),
+                                modifier = Modifier
                             )
                         }
                     }
@@ -165,26 +147,30 @@ private fun ChartsDashboardPreview() {
 @Composable
 fun SavingsGoalRing(
     title: String,
-    percent: Int,                  // 0..100
+    percent: Int,
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    ringColor: Color = Color.White,        // цвет заполненной дуги
-    trackColor: Color = Color.White.copy(alpha = 0.3f),  // фон кольца
-    bgColor: Color = Color(0xFF60A5FA),   // фон плитки
-    iconColor: Color = Color.White
 ) {
     Box(
         modifier = modifier
-            .size(120.dp)
-            .background(bgColor, RoundedCornerShape(20.dp)),
-        contentAlignment = Alignment.Center
+            .background(
+                FinanceTheme.lightBlueBtn,
+                RoundedCornerShape(50.dp)
+            )
+
     ) {
-        // Кольцо рисуем через drawWithContent, чтобы поверх лежал контент
         Box(
             modifier = Modifier
-                .size(80.dp)
+                .align(Alignment.Center)
+                .padding(
+                    top = 20.dp,
+                    end = 30.29.dp,
+                    bottom = 39.29.dp,
+                    start = 31.dp
+                )
+                .size(107.71.dp)
                 .drawWithContent {
-                    drawContent()  // сначала рисуем контент (иконку/текст)
+                    drawContent()
                     // затем кольцо поверх
                     val stroke = 8.dp.toPx()
                     val diameter = size.minDimension - stroke
@@ -194,7 +180,7 @@ fun SavingsGoalRing(
                     )
                     // Track (фон)
                     drawArc(
-                        color = trackColor,
+                        color = FinanceTheme.backLightMode,
                         startAngle = -90f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -204,7 +190,7 @@ fun SavingsGoalRing(
                     )
                     // Progress
                     drawArc(
-                        color = ringColor,
+                        color = FinanceTheme.oceanBlueBtn,
                         startAngle = -90f,
                         sweepAngle = 360f * (percent / 100f),
                         useCenter = false,
@@ -214,33 +200,23 @@ fun SavingsGoalRing(
                     )
                 },
             contentAlignment = Alignment.Center
-        ) {
-            // В центре — иконка или процент
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                    tint = iconColor,
-                    modifier = Modifier.size(20.dp)
-                )
-                Text(
-                    text = "$percent%",
-                    color = Color.White,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-        // Title снизу
-        Text(
-            text = title,
-            color = Color.White,
-            fontSize = 11.sp,
+        ){}
+        Icon(
+            imageVector = icon,
+            contentDescription = title,
+            tint = MaterialTheme.colorScheme.surfaceTint,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 8.dp)
+                .padding(bottom = 70.dp)
         )
+        Text(
+            text = title,
+            color = MaterialTheme.colorScheme.surfaceTint,
+            style = FinanceMTypography.bodySmall,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 22.dp)
+        )
+
     }
 }
