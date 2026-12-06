@@ -32,7 +32,7 @@ private val LightColorScheme = lightColorScheme(
     onTertiary = Color(0xFF363130),
     outline = FinanceTheme.lettersAndIcons,
     outlineVariant = FinanceTheme.lettersAndIcons,
-    surfaceTint = FinanceTheme.backLightMode
+    surfaceTint = FinanceTheme.backLightMode,
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -46,7 +46,7 @@ private val DarkColorScheme = darkColorScheme(
     onTertiary = FinanceTheme.backLightMode,
     outline = FinanceTheme.lightGreen,
     outlineVariant = FinanceTheme.backLightMode,
-    surfaceTint = Color.White
+    surfaceTint = Color.White,
 )
 val LocalFinanceColorScheme = staticCompositionLocalOf { LightColorScheme }
 @Composable

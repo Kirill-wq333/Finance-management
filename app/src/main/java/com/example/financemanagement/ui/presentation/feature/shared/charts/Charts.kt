@@ -50,35 +50,14 @@ import com.example.financemanagement.ui.theme.FinanceMTypography
 import com.example.financemanagement.ui.theme.FinanceManagementTheme
 import com.example.financemanagement.ui.theme.FinanceTheme
 
-@Preview(showBackground = true, name = "Weekly Bar Chart — Light")
-@Preview(
-    showBackground = true,
-    name = "Weekly Bar Chart — Dark",
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES,
-    backgroundColor = 0xFF0E1411
-)
-@Composable
-private fun WeeklyBarChartPreview() {
-    val mock = listOf(
-        WeekItem("1st W", income = 2000.0, expense = 1000.0, net = 1000.0),
-        WeekItem("2nd W", income = 4000.0, expense = 1000.0, net = 3000.0),
-        WeekItem("3rd W", income = 7000.0, expense = 2000.0, net = 5000.0),
-        WeekItem("4th W", income = 5000.0, expense = 3000.0, net = 2000.0)
-    )
-    Chart(
-        nameChart = "April Expenses",
-        data = mock
-    )
-}
-
 @Composable
 fun Chart(
     modifier: Modifier = Modifier,
     nameChart: String,
     data: List<WeekItem>,
+    openSearchScreen: () -> Unit,
+    openCalendarScreen: () -> Unit
 ) {
-
-
 
     Column(
         modifier = modifier
@@ -114,7 +93,8 @@ fun Chart(
                         bottom = 7.dp,
                         start = 8.dp
                     ),
-                    sizeIcon = DpSize(17.93.dp, 15.85.dp)
+                    sizeIcon = DpSize(17.93.dp, 15.85.dp),
+                    onClick = openSearchScreen
                 )
                 CategoriesItem(
                     icon = R.drawable.ic_calendar,
@@ -126,18 +106,14 @@ fun Chart(
                         bottom = 7.36.dp,
                         start = 7.36.dp
                     ),
-                    sizeIcon = DpSize(17.93.dp, 15.85.dp)
+                    sizeIcon = DpSize(17.93.dp, 15.85.dp),
+                    onClick = openCalendarScreen
                 )
             }
         }
         Spacer(Modifier.height(16.dp))
         WeeklyBarChart(
-            data = listOf(
-                WeekItem("1st W", income = 2000.0, expense = 1000.0, net = 1000.0),
-                WeekItem("2nd W", income = 4000.0, expense = 1000.0, net = 3000.0),
-                WeekItem("3rd W", income = 7000.0, expense = 2000.0, net = 5000.0),
-                WeekItem("4th W", income = 5000.0, expense = 3000.0, net = 2000.0)
-            )
+            data = data
         )
     }
 }
@@ -153,17 +129,10 @@ fun WeeklyBarChart(
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 
-    // Конвертируем Dp в пиксели
     val lineSpacingPx = with(density) { 33.dp.toPx() }
     val labelSpacingPx = with(density) { 16.dp.toPx() }
     val topPaddingPx = with(density) { 8.dp.toPx() }
 
-    // Считаем высоты:
-    // - topPadding (8.dp) сверху
-    // - gridHeight = (количество линий) × lineSpacing
-    //   ↑ ВАЖНО: теперь (size), а не (size - 1), потому что
-    //   от baseline до первой линии тоже 33.dp
-    // - labelSpacing (16.dp) под X-labels
     val gridHeightPx = lineSpacingPx * yAxisValues.size
     val totalHeightPx = topPaddingPx + gridHeightPx + labelSpacingPx
     val totalHeightDp = with(density) { totalHeightPx.toDp() }
@@ -173,8 +142,6 @@ fun WeeklyBarChart(
             .fillMaxWidth()
             .height(totalHeightDp)
     ) {
-        // Y-axis labels слева
-        // Arrangement.SpaceBetween → первая (max) сверху, последняя (min) снизу
         Column(
             modifier = Modifier
                 .width(36.dp)
@@ -192,7 +159,6 @@ fun WeeklyBarChart(
             }
         }
 
-        // Chart area
         Canvas(
             modifier = Modifier
                 .weight(1f)
@@ -201,14 +167,9 @@ fun WeeklyBarChart(
             val leftPadding = 0f
             val topPadding = topPaddingPx
             val chartWidth = size.width - leftPadding
-            // baseline = внизу сетки (после всех линий)
             val baselineY = topPadding + gridHeightPx
 
-            // === 1. ПУНКТИРНЫЕ grid-линии ===
-            // Первая линия (max value) = на lineSpacingPx ниже от верха
-            // Последняя (min value, обычно 0) = на baseline
             yAxisValues.forEachIndexed { index, value ->
-                // Каждая линия на index * lineSpacingPx ниже верха Canvas
                 val y = topPadding + index * lineSpacingPx
 
                 val dashedPath = Path().apply {
@@ -228,7 +189,6 @@ fun WeeklyBarChart(
                 )
             }
 
-            // === 2. ЧЁРНАЯ BASELINE ПОД СТОЛБАМИ ===
             drawLine(
                 color = FinanceTheme.greenBar,
                 start = Offset(leftPadding, baselineY),
@@ -236,7 +196,6 @@ fun WeeklyBarChart(
                 strokeWidth = 1.5f
             )
 
-            // === 3. СТОЛБЫ (от baseline вверх) ===
             val groupCount = data.size
             if (groupCount == 0) return@Canvas
 
@@ -249,7 +208,6 @@ fun WeeklyBarChart(
                 val groupStart = leftPadding + index * groupWidth +
                         (groupWidth - groupInnerWidth) / 2
 
-                // Bar 1 (зелёный = income) — низ на baseline, растёт ВВЕРХ
                 val bar1Height = (weekItem.income.toFloat() / maxValue) * gridHeightPx
                 drawRoundRect(
                     color = FinanceTheme.mainGreen,
@@ -258,7 +216,6 @@ fun WeeklyBarChart(
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(barWidth / 2, barWidth / 2)
                 )
 
-                // Bar 2 (синий = expense) — низ на baseline, растёт ВВЕРХ
                 val bar2Height = (weekItem.expense.toFloat() / maxValue) * gridHeightPx
                 drawRoundRect(
                     color = FinanceTheme.oceanBlueBtn,
@@ -267,7 +224,6 @@ fun WeeklyBarChart(
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(barWidth / 2, barWidth / 2)
                 )
 
-                // === 4. X-LABEL под baseline ===
                 val labelLayout = textMeasurer.measure(
                     text = weekItem.label,
                     style = TextStyle(fontSize = 10.sp, color = Color.Gray)

@@ -34,11 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.domain.ui.feature.analytics.model.CategoryStat
 import com.example.domain.ui.feature.analytics.model.WeekItem
 import com.example.financemanagement.R
-import com.example.financemanagement.ui.presentation.feature.shared.charts.BarGroup
-import com.example.financemanagement.ui.presentation.feature.shared.charts.BarValue
-import com.example.financemanagement.ui.presentation.feature.shared.charts.WeeklyBarChart
+import com.example.financemanagement.ui.presentation.feature.shared.charts.Chart
+import com.example.financemanagement.ui.presentation.feature.shared.charts.SemiCirclePieChart
 import com.example.financemanagement.ui.theme.FinanceMTypography
 import com.example.financemanagement.ui.theme.FinanceManagementTheme
 import com.example.financemanagement.ui.theme.FinanceTheme
@@ -49,9 +49,8 @@ private fun ChartsDashboardPreview() {
     FinanceManagementTheme() {
         Surface(modifier = Modifier.padding(16.dp)) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // === 1. Bar chart ===
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
@@ -69,40 +68,22 @@ private fun ChartsDashboardPreview() {
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                // Иконка поиска
-                                Box(
-                                    modifier = Modifier
-                                        .size(32.dp)
-                                        .background(FinanceTheme.blueBtn, CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(ImageVector.vectorResource(R.drawable.ic_category_navigation), null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                }
-                                // Иконка календаря
-                                Box(
-                                    modifier = Modifier
-                                        .size(32.dp)
-                                        .background(FinanceTheme.blueBtn, CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(ImageVector.vectorResource(R.drawable.ic_category_navigation), null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                }
-                            }
                         }
                         Spacer(Modifier.height(16.dp))
-                        WeeklyBarChart(
+                        Chart(
+                            nameChart = "April Expenses",
                             data = listOf(
                                 WeekItem("1st W", income = 2000.0, expense = 1000.0, net = 1000.0),
                                 WeekItem("2nd W", income = 4000.0, expense = 1000.0, net = 3000.0),
                                 WeekItem("3rd W", income = 7000.0, expense = 2000.0, net = 5000.0),
                                 WeekItem("4th W", income = 5000.0, expense = 3000.0, net = 2000.0)
-                            )
+                            ),
+                            openSearchScreen = {},
+                            openCalendarScreen = {}
                         )
                     }
                 }
 
-                // === 2. Donut chart ===
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
@@ -112,10 +93,46 @@ private fun ChartsDashboardPreview() {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("Spending by Category", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(16.dp))
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp)
+                        ) {
+                            SemiCirclePieChart(
+                                items = listOf(
+                                    CategoryStat(
+                                        id = 1,
+                                        name = "Groceries",
+                                        icon = "groceries",
+                                        color = "#1E3A8A",
+                                        count = 5,
+                                        total = 500,
+                                        percent = 10
+                                    ),
+                                    CategoryStat(
+                                        id = 2,
+                                        name = "Food",
+                                        icon = "food",
+                                        color = "#60A5FA",
+                                        count = 8,
+                                        total = 550,
+                                        percent = 11
+                                    ),
+                                    CategoryStat(
+                                        id = 3,
+                                        name = "Others",
+                                        icon = "category",
+                                        color = "#3B82F6",
+                                        count = 25,
+                                        total = 3950,
+                                        percent = 79
+                                    )
+                                )
+                            )
+                        }
                     }
                 }
 
-                // === 3. Savings goals ===
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
@@ -126,15 +143,16 @@ private fun ChartsDashboardPreview() {
                         Text("Savings On Goals", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(16.dp))
                         Row(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceEvenly,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SavingsGoalRing(
+                            Goals(
                                 title = "Travel",
-                                percent = 30,
-                                icon = ImageVector.vectorResource(R.drawable.ic_car),
-                                modifier = Modifier
+                                percent = 100,
+                                icon = R.drawable.ic_car,
+                                modifier = Modifier,
+                                visibleGoals = true
                             )
                         }
                     }
@@ -145,11 +163,12 @@ private fun ChartsDashboardPreview() {
 }
 
 @Composable
-fun SavingsGoalRing(
+fun Goals(
     title: String,
     percent: Int,
-    icon: ImageVector,
+    icon: Int,
     modifier: Modifier = Modifier,
+    visibleGoals: Boolean = true
 ) {
     Box(
         modifier = modifier
@@ -172,13 +191,12 @@ fun SavingsGoalRing(
                 .drawWithContent {
                     drawContent()
                     // затем кольцо поверх
-                    val stroke = 8.dp.toPx()
+                    val stroke = 3.53.dp.toPx()
                     val diameter = size.minDimension - stroke
                     val topLeft = Offset(
                         (size.width - diameter) / 2,
                         (size.height - diameter) / 2
                     )
-                    // Track (фон)
                     drawArc(
                         color = FinanceTheme.backLightMode,
                         startAngle = -90f,
@@ -188,7 +206,6 @@ fun SavingsGoalRing(
                         size = Size(diameter, diameter),
                         style = Stroke(width = stroke, cap = StrokeCap.Round)
                     )
-                    // Progress
                     drawArc(
                         color = FinanceTheme.oceanBlueBtn,
                         startAngle = -90f,
@@ -201,14 +218,25 @@ fun SavingsGoalRing(
                 },
             contentAlignment = Alignment.Center
         ){}
-        Icon(
-            imageVector = icon,
-            contentDescription = title,
-            tint = MaterialTheme.colorScheme.surfaceTint,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 70.dp)
-        )
+        if (visibleGoals) {
+            Icon(
+                imageVector = ImageVector.vectorResource(icon),
+                contentDescription = title,
+                tint = MaterialTheme.colorScheme.surfaceTint,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 65.dp)
+            )
+        } else {
+            Text(
+                text = "$percent%",
+                color = MaterialTheme.colorScheme.surfaceTint,
+                style = FinanceMTypography.titleMedium,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 70.dp)
+            )
+        }
         Text(
             text = title,
             color = MaterialTheme.colorScheme.surfaceTint,

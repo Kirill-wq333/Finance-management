@@ -32,11 +32,6 @@ data class PieSegment(
 @Preview
 @Composable
 fun MyChartScreen() {
-    val chartData = listOf(
-        PieSegment(label = "Groceries", value = 10f, color = Color(0xFF0055FF)), // Темно-синий
-        PieSegment(label = "Others", value = 30f, color = Color(0xFF6CB4FF)),    // Голубой
-        PieSegment(label = "Main", value = 60f, color = Color(0xFF3399FF))       // Ярко-синий
-    )
 
     Column(
         modifier = Modifier

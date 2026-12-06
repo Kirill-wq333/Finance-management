@@ -219,7 +219,6 @@ fun MonthAndYearHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Левая часть: ← Месяц ▼
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box {
                 Row(
@@ -269,7 +268,6 @@ fun MonthAndYearHeader(
             }
         }
 
-        // Правая часть: Год ▼ →
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box {
                 Row(
