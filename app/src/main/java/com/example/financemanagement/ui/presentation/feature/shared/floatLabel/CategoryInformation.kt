@@ -46,7 +46,7 @@ fun Goal(
     goal: String
 ) {
     Column() {
-        Row() {
+        Row {
             Icon(
                 imageVector = ImageVector.vectorResource(R.drawable.ic_goal),
                 contentDescription = null,

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.FinanceManagement" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.FinanceManagement" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground" type="">@color/green_bar</item>
+    </style>
 </resources>
