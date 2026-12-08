@@ -186,8 +186,8 @@ fun Goals(
             .background(
                 FinanceTheme.lightBlueBtn,
                 RoundedCornerShape(50.dp)
-            )
-
+            ),
+        contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
@@ -228,25 +228,22 @@ fun Goals(
                     )
                 },
             contentAlignment = Alignment.Center
-        ){}
-        if (visibleGoals) {
-            Icon(
-                imageVector = ImageVector.vectorResource(icon),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.surfaceTint,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 65.dp)
-            )
-        } else {
-            Text(
-                text = "$percent%",
-                color = MaterialTheme.colorScheme.surfaceTint,
-                style = FinanceMTypography.titleMedium,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 70.dp)
-            )
+        ) {
+            if (visibleGoals) {
+                Icon(
+                    imageVector = ImageVector.vectorResource(icon),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.surfaceTint,
+                    modifier = Modifier
+                )
+            } else {
+                Text(
+                    text = "$percent%",
+                    color = MaterialTheme.colorScheme.surfaceTint,
+                    style = FinanceMTypography.titleMedium,
+                    modifier = Modifier
+                )
+            }
         }
         Text(
             text = title,
@@ -272,6 +269,7 @@ fun SmallGoals(
         modifier = modifier
             .background(Color.Unspecified)
             .size(71.dp,130.dp),
+        contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
@@ -306,31 +304,28 @@ fun SmallGoals(
                     )
                 },
             contentAlignment = Alignment.Center
-        ) {}
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
+
             Icon(
                 imageVector = ImageVector.vectorResource(icon),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.surfaceTint,
+                tint = FinanceTheme.backDarkMode,
                 modifier = Modifier
                     .fillMaxWidth(0.5f)
                     .fillMaxHeight(0.5f)
                     .aspectRatio(1f)
             )
+        }
 
             Text(
                 text = stringResource(title),
-                color = MaterialTheme.colorScheme.surfaceTint,
+                color = FinanceTheme.lettersAndIcons,
                 style = FinanceMTypography.labelSmall,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
+                    .align(Alignment.BottomCenter)
             )
-        }
+
 
     }
 }

@@ -20,6 +20,19 @@ val montserrat = FontFamily(
 val FinanceMTypography: Typography
     @Composable
     get() = Typography(
+        displaySmall = TextStyle(
+            fontSize = 52.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = montserrat,
+            lineHeight = 57.sp
+        ),
+
+        headlineSmall = TextStyle(
+            fontSize = 30.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = montserrat,
+            lineHeight = 39.sp
+        ),
         titleLarge = TextStyle(
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,

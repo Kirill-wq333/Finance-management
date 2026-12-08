@@ -29,6 +29,8 @@ class AppPreferencesImpl @Inject constructor(
         val USER_TOKEN = stringPreferencesKey("user_token")
         val USER_ID = intPreferencesKey("user_id")
         val CART_ITEMS = stringSetPreferencesKey("cart_items")
+
+        val AUTH_DESTINATION = stringPreferencesKey("auth_destination")
     }
 
     val appPreferences: Flow<AppPreferences> = dataStore.data
@@ -41,16 +43,23 @@ class AppPreferencesImpl @Inject constructor(
             )
         }
 
+
+    suspend fun saveAuthDestination(destination: String) {
+        dataStore.edit { preferences ->
+            preferences[AUTH_DESTINATION] = destination
+        }
+    }
+
+    fun getAuthDestination(): String? = runBlocking {
+        dataStore.data.first()[AUTH_DESTINATION]
+    }
+
     suspend fun getAppPreferences(): AppPreferences {
         val prefs = dataStore.data.first()
-        val onboarding = prefs[IS_ONBOARDING_COMPLETED] ?: false
-        val loggedIn = prefs[IS_LOGGED_IN] ?: false
-        val token = prefs[USER_TOKEN]
-
         return AppPreferences(
-            isOnboardingCompleted = onboarding,
-            isLoggedIn = loggedIn,
-            userToken = token,
+            isOnboardingCompleted = prefs[IS_ONBOARDING_COMPLETED] ?: false,
+            isLoggedIn = prefs[IS_LOGGED_IN] ?: false,
+            userToken = prefs[USER_TOKEN],
             userId = prefs[USER_ID]
         )
     }
@@ -59,7 +68,6 @@ class AppPreferencesImpl @Inject constructor(
         dataStore.edit { preferences ->
             preferences[IS_ONBOARDING_COMPLETED] = completed
         }
-        dataStore.data.first()[IS_ONBOARDING_COMPLETED]
     }
 
     suspend fun setUserLoggedIn(loggedIn: Boolean) {
@@ -68,10 +76,8 @@ class AppPreferencesImpl @Inject constructor(
         }
     }
 
-    fun getUserToken(): String? {
-        return runBlocking {
-            dataStore.data.first()[USER_TOKEN]
-        }
+    fun getUserToken(): String? = runBlocking {
+        dataStore.data.first()[USER_TOKEN]
     }
 
     suspend fun setUserToken(token: String?) {
@@ -90,6 +96,7 @@ class AppPreferencesImpl @Inject constructor(
             preferences.remove(USER_TOKEN)
             preferences.remove(USER_ID)
             preferences.remove(CART_ITEMS)
+            preferences.remove(AUTH_DESTINATION)  // ← чистим и выбор тоже
         }
     }
 }

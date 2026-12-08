@@ -20,11 +20,20 @@
     <string name="saving_on_goals">Накопления на цели</string>
     <string name="write">Писать</string>
 
+    <string name="total_balance">Общий баланс</string>
+    <string name="total_expense">Общие расходы</string>
+
     <string name="revenue_last_week">Выручка за прошлую неделю</string>
+    <string name="category_last_week">%1$s последняя неделя</string>
+
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="next">Cледующий</string>
 
     <!--  Button  -->
     <string name="btn_yes_end_session">Да, завершить сеанс</string>
     <string name="btn_save">Сохранить</string>
     <string name="btn_cancel">Отмена</string>
     <string name="btn_yes_delete_account">Да, удалить учетную запись</string>
+    <string name="btn_log_in">Авторизоваться</string>
+    <string name="btn_sign_up">Зарегистрироваться</string>
 </resources>

@@ -9,6 +9,7 @@ object AppRoutes {
     val PROFILE = "profile"
     val NOTIFICATION = "notification"
     val LOGIN = "login"
+    val REGISTER = "register"
     val ONBOARDING = "onboarding"
     val QUICKLY_ANALYSIS = "quickly_analysis"
     val ACCOUNT_BALANCE = "account_balance"

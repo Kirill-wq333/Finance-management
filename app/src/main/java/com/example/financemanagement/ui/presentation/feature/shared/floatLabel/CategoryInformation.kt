@@ -89,29 +89,46 @@ fun CategoryInformation(
                 icon = icon,
             )
         }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+        PercentAndExpense(
+            monthlyBudget = monthlyBudget,
+            percent = percent
+        )
+    }
+}
+
+@Composable
+fun PercentAndExpense(
+    modifier: Modifier = Modifier,
+    monthlyBudget: Double,
+    percent: Int,
+    backColor: Color = MaterialTheme.colorScheme.surface,
+    colorPercent: Color = MaterialTheme.colorScheme.inversePrimary
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        PercentBar(
+            monthlyBudget = monthlyBudget,
+            percent = percent,
+            backColor = backColor,
+            colorPercent = colorPercent
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            PercentBar(
-                monthlyBudget = monthlyBudget,
-                percent = percent
+            CheckBoxItem(
+                isSelected = true,
+                onSelected = {},
+                sizeBoxIcon = 11.dp,
+                sizeIcon = DpSize(6.dp, 5.dp)
             )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                CheckBoxItem(
-                    isSelected = true,
-                    onSelected = {},
-                    sizeBoxIcon = 11.dp,
-                    sizeIcon = DpSize(6.dp, 5.dp)
-                )
-                Text(
-                    text = stringResource(R.string.thirty_percent_expense),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    style = FinanceMTypography.bodySmall
-                )
-            }
+            Text(
+                text = stringResource(R.string.thirty_percent_expense),
+                color = MaterialTheme.colorScheme.onPrimary,
+                style = FinanceMTypography.bodySmall
+            )
         }
     }
 }
@@ -120,15 +137,20 @@ fun CategoryInformation(
 fun PercentBar(
     modifier: Modifier = Modifier,
     monthlyBudget: Double,
-    percent: Int
+    percent: Int,
+    backColor: Color = MaterialTheme.colorScheme.surface,
+    colorPercent: Color = MaterialTheme.colorScheme.inversePrimary
 ) {
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(13.5.dp))
+            .background(
+                backColor,
+                RoundedCornerShape(13.5.dp)
+            )
     ) {
-        val fullWidthPx =maxWidth.value
+        val fullWidthPx = maxWidth.value
         val remainingPercent = (100 - percent).coerceIn(0, 100)
         val greenWidthDp = (fullWidthPx * remainingPercent) / 100f
         if (percent > 0) {
@@ -148,7 +170,7 @@ fun PercentBar(
                 .width(greenWidthDp.dp)
                 .align(Alignment.CenterEnd)
                 .background(
-                    MaterialTheme.colorScheme.inversePrimary,
+                    colorPercent,
                     RoundedCornerShape(13.5.dp)
                 ),
             contentAlignment = Alignment.CenterEnd
