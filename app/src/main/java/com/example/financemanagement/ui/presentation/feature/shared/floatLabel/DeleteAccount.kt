@@ -51,6 +51,7 @@ fun DeleteAccount(
                 bottom = 45.dp
             ),
         verticalArrangement = Arrangement.spacedBy(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
@@ -77,7 +78,8 @@ fun DeleteAccount(
         }
         Action(
             onFirstClickBtn = onDeleteAccount,
-            onSecondClickBtn = onCancel
+            onSecondClickBtn = onCancel,
+            firstBtnText = R.string.btn_yes_delete_account
         )
     }
 }

@@ -34,7 +34,6 @@ fun FinanceButton(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
             )
-            .fillMaxWidth()
             .background(
                 color = colorButton,
                 shape = RoundedCornerShape(30.dp)

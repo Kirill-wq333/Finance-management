@@ -4,8 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,9 +32,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.ui.feature.analytics.model.CategoryStat
@@ -154,6 +160,11 @@ private fun ChartsDashboardPreview() {
                                 modifier = Modifier,
                                 visibleGoals = true
                             )
+                            SmallGoals(
+                                title = R.string.saving_on_goals,
+                                percent = 100,
+                                icon = R.drawable.ic_car,
+                            )
                         }
                     }
                 }
@@ -221,7 +232,7 @@ fun Goals(
         if (visibleGoals) {
             Icon(
                 imageVector = ImageVector.vectorResource(icon),
-                contentDescription = title,
+                contentDescription = null,
                 tint = MaterialTheme.colorScheme.surfaceTint,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -245,6 +256,81 @@ fun Goals(
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 22.dp)
         )
+
+    }
+}
+
+
+@Composable
+fun SmallGoals(
+    modifier: Modifier = Modifier,
+    title: Int,
+    percent: Int,
+    icon: Int
+) {
+    Box(
+        modifier = modifier
+            .background(Color.Unspecified)
+            .size(71.dp,130.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .size(68.34.dp)
+                .drawWithContent {
+                    drawContent()
+                    // затем кольцо поверх
+                    val stroke = 2.32.dp.toPx()
+                    val diameter = size.minDimension - stroke
+                    val topLeft = Offset(
+                        (size.width - diameter) / 2,
+                        (size.height - diameter) / 2
+                    )
+                    drawArc(
+                        color = FinanceTheme.backLightMode,
+                        startAngle = -90f,
+                        sweepAngle = 360f,
+                        useCenter = false,
+                        topLeft = topLeft,
+                        size = Size(diameter, diameter),
+                        style = Stroke(width = stroke, cap = StrokeCap.Round)
+                    )
+                    drawArc(
+                        color = FinanceTheme.oceanBlueBtn,
+                        startAngle = -90f,
+                        sweepAngle = 360f * (percent / 100f),
+                        useCenter = false,
+                        topLeft = topLeft,
+                        size = Size(diameter, diameter),
+                        style = Stroke(width = stroke, cap = StrokeCap.Round)
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {}
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.surfaceTint,
+                modifier = Modifier
+                    .fillMaxWidth(0.5f)
+                    .fillMaxHeight(0.5f)
+                    .aspectRatio(1f)
+            )
+
+            Text(
+                text = stringResource(title),
+                color = MaterialTheme.colorScheme.surfaceTint,
+                style = FinanceMTypography.labelSmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+            )
+        }
 
     }
 }

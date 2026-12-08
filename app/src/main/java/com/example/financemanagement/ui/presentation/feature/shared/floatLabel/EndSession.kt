@@ -47,7 +47,8 @@ fun EndSession(
                 bottom = 54.dp,
                 start = 52.dp
             ),
-        verticalArrangement = Arrangement.spacedBy(46.dp)
+        verticalArrangement = Arrangement.spacedBy(46.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -66,7 +67,8 @@ fun EndSession(
         }
         Action(
             onFirstClickBtn = onLogout,
-            onSecondClickBtn = onCancel
+            onSecondClickBtn = onCancel,
+            firstBtnText = R.string.btn_yes_end_session
         )
     }
 }

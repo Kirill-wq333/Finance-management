@@ -2,6 +2,7 @@ package com.example.financemanagement.ui.presentation.feature.shared.button
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,6 +15,7 @@ import com.example.financemanagement.ui.theme.FinanceTheme
 @Composable
 fun Action(
     modifier: Modifier = Modifier,
+    firstBtnText: Int,
     onFirstClickBtn: () -> Unit,
     onSecondClickBtn: () -> Unit
 ) {
@@ -23,12 +25,16 @@ fun Action(
         verticalArrangement = Arrangement.spacedBy(11.dp)
     ) {
         FinanceButton(
-            text = stringResource(R.string.btn_yes_end_session),
+            modifier = Modifier
+                .width(218.dp),
+            text = stringResource(firstBtnText),
             colorButton = FinanceTheme.mainGreen,
             style = FinanceMTypography.bodySmall,
             onClick = onFirstClickBtn
         )
         FinanceButton(
+            modifier = Modifier
+                .width(218.dp),
             text = stringResource(R.string.btn_cancel),
             colorButton = FinanceTheme.lightGreen,
             style = FinanceMTypography.bodySmall,

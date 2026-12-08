@@ -209,7 +209,7 @@ fun FinanceSegmentControl(
                     val overlapWidth = maxOf(0f, overlapEnd - overlapStart)
                     val overlapFraction = (overlapWidth / itemWidth).coerceIn(0f, 1f)
 
-                    val activeColor = FinanceTheme.greenBar
+                    val activeColor = FinanceTheme.backDarkMode
                     val inactiveColor = MaterialTheme.colorScheme.tertiary
 
                     val colorText = lerp(inactiveColor, activeColor, overlapFraction)
@@ -360,7 +360,7 @@ fun HelpFinanceSegmentControl(
                     val overlapWidth = maxOf(0f, overlapEnd - overlapStart)
                     val overlapFraction = (overlapWidth / itemWidth).coerceIn(0f, 1f)
 
-                    val activeColor = FinanceTheme.greenBar
+                    val activeColor = FinanceTheme.backDarkMode
                     val inactiveColor = MaterialTheme.colorScheme.tertiary
 
                     val colorText = lerp(inactiveColor, activeColor, overlapFraction)

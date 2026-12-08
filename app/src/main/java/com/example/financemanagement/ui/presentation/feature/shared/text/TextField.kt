@@ -194,10 +194,11 @@ fun DateTextField(
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         TitleWithContent(
-            modifier = modifier,
+            modifier = modifier.fillMaxWidth(),
             title = titleDate,
             content = {
                 TextField(
+                    modifier = Modifier.fillMaxWidth(),
                     text = date,
                     onTextChanged = onDateChanged,
                     visibleTrailingIcon = true,
@@ -278,6 +279,7 @@ fun PasswordTextField(
         title = titlePassword,
         content = {
             TextField(
+                modifier = Modifier.fillMaxWidth(),
                 text = password,
                 onTextChanged = onPasswordChange,
                 visibleTrailingIcon = true,
@@ -333,7 +335,8 @@ fun CategoryTextField(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TitleWithContent(
-            modifier = modifier,
+            modifier = modifier
+                .fillMaxWidth(),
             title = titleCategory,
             content = {
                 Row(
@@ -438,6 +441,8 @@ fun CustomTextField(
         title = title,
         content = {
             TextField(
+                modifier = Modifier
+                    .fillMaxWidth(),
                 text = text,
                 onTextChanged = onTextChanged,
                 placeholder = placeholder,
@@ -521,7 +526,6 @@ fun TextField(
     ){ innerTextField ->
         Row(
             modifier = modifier
-                .fillMaxWidth()
                 .background(
                     color = background,
                     shape = RoundedCornerShape(18.dp)

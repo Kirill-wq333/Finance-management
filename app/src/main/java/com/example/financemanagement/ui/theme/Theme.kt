@@ -21,18 +21,36 @@ object FinanceTheme {
     val blueBtn = Color(0xFF3299FF)
     val oceanBlueBtn = Color(0xFF0068FF)
 }
+
+// primary - l=mainGreen d=lightGreen
+// onPrimary - l=backDarkMode d=lightGreen
+// primaryContainer - l=lightGreen d=greenBar
+// inversePrimary - l=mainGreen d=lightGreen
+// background - l=White d=backDarkMode
+// onBackground - l=backLightMode d=lettersAndIcons
+// onTertiaryContainer - l=lightGreen d=lettersAndIcons
+// tertiary - l=greenBar d=backLightMode
+// onTertiary - l=Color(0xFF363130) d=backLightMode
+// outline - l=lettersAndIcons d=lightGreen
+// outlineVariant - l=lettersAndIcons d=backLightMode
+// surfaceTint - l=backLightMode d=White
+// surface - l=greenBar d=mainGreen
+
 private val LightColorScheme = lightColorScheme(
     primary = FinanceTheme.mainGreen,
     onPrimary = FinanceTheme.backDarkMode,
     primaryContainer = FinanceTheme.lightGreen,
     onPrimaryContainer = FinanceTheme.lettersAndIcons,
+    inversePrimary = FinanceTheme.mainGreen,
     background = Color.White,
     onBackground = FinanceTheme.backLightMode,
+    onTertiaryContainer = FinanceTheme.lightGreen,
     tertiary = FinanceTheme.greenBar,
     onTertiary = Color(0xFF363130),
     outline = FinanceTheme.lettersAndIcons,
     outlineVariant = FinanceTheme.lettersAndIcons,
     surfaceTint = FinanceTheme.backLightMode,
+    surface = FinanceTheme.greenBar
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -40,13 +58,16 @@ private val DarkColorScheme = darkColorScheme(
     onPrimary = FinanceTheme.lightGreen,
     primaryContainer = FinanceTheme.greenBar,
     onPrimaryContainer = FinanceTheme.greenBar,
+    inversePrimary = FinanceTheme.backLightMode,
     background = FinanceTheme.backDarkMode,
     onBackground = FinanceTheme.lettersAndIcons,
+    onTertiaryContainer = FinanceTheme.lettersAndIcons,
     tertiary = FinanceTheme.backLightMode,
     onTertiary = FinanceTheme.backLightMode,
     outline = FinanceTheme.lightGreen,
     outlineVariant = FinanceTheme.backLightMode,
     surfaceTint = Color.White,
+    surface = FinanceTheme.mainGreen
 )
 val LocalFinanceColorScheme = staticCompositionLocalOf { LightColorScheme }
 @Composable

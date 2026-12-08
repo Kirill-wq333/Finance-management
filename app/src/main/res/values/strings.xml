@@ -4,20 +4,27 @@
     <!--  End Session  -->
     <string name="end_session">Завершить сеанс</string>
     <string name="end_session_subtitle">Вы уверены, что хотите выйти?</string>
-    <string name="btn_yes_end_session">Да, завершить сеанс</string>
 
     <!--  Delete Account  -->
     <string name="delete_account">Удалить учетную запись</string>
     <string name="delete_account_subtitle1">Вы уверены, что хотите выйти из системы?</string>
     <string name="delete_account_subtitle2">Удаляя свою учетную запись, вы соглашаетесь с тем, что понимаете последствия этого действия и что вы соглашаетесь навсегда удалить свою учетную запись и все связанные с ней данные.</string>
 
+    <!--  New category  -->
+    <string name="new_category">Новая категория</string>
+
     <string name="goal">Цель</string>
     <string name="amount_saved">Сумма экономии</string>
     <string name="thirty_percent_expense">30% от ваших расходов — неплохо.</string>
 
     <string name="saving_on_goals">Накопления на цели</string>
+    <string name="write">Писать</string>
 
     <string name="revenue_last_week">Выручка за прошлую неделю</string>
+
     <!--  Button  -->
+    <string name="btn_yes_end_session">Да, завершить сеанс</string>
+    <string name="btn_save">Сохранить</string>
     <string name="btn_cancel">Отмена</string>
+    <string name="btn_yes_delete_account">Да, удалить учетную запись</string>
 </resources>
