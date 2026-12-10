@@ -6,7 +6,7 @@ import com.example.data.ui.feature.analytics.AnalyticsRepositoryImpl
 import com.example.data.ui.feature.analytics.datasource.AnalyticsApiService
 import com.example.data.ui.feature.auth.AuthRepositoryImpl
 import com.example.data.ui.feature.auth.datasource.AuthApiServices
-import com.example.data.ui.feature.calendar.CalendarRepositoryimpl
+import com.example.data.ui.feature.calendar.CalendarRepositoryImpl
 import com.example.data.ui.feature.calendar.datasource.CalendarApiService
 import com.example.data.ui.feature.categories.CategoriesRepositoryImpl
 import com.example.data.ui.feature.categories.datasource.CategoriesApiService
@@ -23,6 +23,7 @@ import com.example.data.ui.feature.support.datasource.SupportApiService
 import com.example.data.ui.feature.transactions.TransactionsRepositoryImpl
 import com.example.data.ui.feature.transactions.datasource.TransactionsApiService
 import com.example.data.ui.storage.tokenprovider.TokenProvider
+import com.google.firebase.auth.FirebaseAuth
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,7 +57,7 @@ class RepositoryModule {
     @Singleton
     fun provideCalendarRepository(
         apiService: CalendarApiService
-    ): CalendarRepositoryimpl = CalendarRepositoryimpl(apiService)
+    ): CalendarRepositoryImpl = CalendarRepositoryImpl(apiService)
 
     @Provides
     @Singleton
@@ -100,4 +101,10 @@ class RepositoryModule {
     fun provideTransactionsRepository(
         apiService: TransactionsApiService
     ): TransactionsRepositoryImpl = TransactionsRepositoryImpl(apiService)
+
+    @Provides
+    @Singleton
+    fun provideFirebaseAuth(): FirebaseAuth {
+        return FirebaseAuth.getInstance()
+    }
 }

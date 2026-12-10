@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.kapt)
     alias(libs.plugins.kotlinAndroid)
+    alias(libs.plugins.googleGms)
 }
 
 android {

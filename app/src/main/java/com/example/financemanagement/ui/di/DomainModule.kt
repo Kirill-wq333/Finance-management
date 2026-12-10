@@ -85,4 +85,5 @@ class DomainModule {
     fun providesTransactionsInteractor(
         transactionsRepository: TransactionsRepository
     ): TransactionsInteractor = TransactionsInteractor(transactionsRepository)
+
 }

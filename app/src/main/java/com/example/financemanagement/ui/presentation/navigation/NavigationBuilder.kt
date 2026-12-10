@@ -7,6 +7,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.financemanagement.ui.presentation.approutes.AppRoutes
+import com.example.financemanagement.ui.presentation.feature.forgotPassword.ui.ForgotPasswordScreen
+import com.example.financemanagement.ui.presentation.feature.forgotPassword.viewmodel.ForgotPasswordViewModel
 import com.example.financemanagement.ui.presentation.feature.launch.ui.LaunchScreen
 import com.example.financemanagement.ui.presentation.feature.launch.viewmodel.LaunchViewModel
 import com.example.financemanagement.ui.presentation.feature.onboarding.ui.OnBoardingScreen
@@ -67,6 +69,27 @@ fun NavigationBuilder(
 
         }
         composable(AppRoutes.TRANSACTIONS){
+
+        }
+
+        composable(AppRoutes.NEW_PASSWORD){
+
+        }
+        composable(AppRoutes.FORGOT_PASSWORD){
+            val vmForgotPassword = hiltViewModel<ForgotPasswordViewModel>()
+
+            ForgotPasswordScreen(
+                vm = vmForgotPassword,
+                navController = navController,
+                navigateToSecurityPin = { navController.navigate(AppRoutes.SECURITY_PIN) },
+                openSignUpScreen = { navController.navigate(AppRoutes.REGISTER) },
+                navigateToNewPassword = { navController.navigate(AppRoutes.NEW_PASSWORD) }
+            )
+        }
+        composable(AppRoutes.SECURITY_FINGERPRINT){
+
+        }
+        composable(AppRoutes.SECURITY_PIN){
 
         }
     }

@@ -17,6 +17,10 @@
     <string name="amount_saved">Сумма экономии</string>
     <string name="thirty_percent_expense">30% от ваших расходов — неплохо.</string>
 
+    <!--  ForgotPassword  -->
+    <string name="reset_password">Сбросить пароль?</string>
+    <string name="enter_email_address">Введите адрес электронной почты</string>
+
     <string name="saving_on_goals">Накопления на цели</string>
     <string name="write">Писать</string>
 
@@ -26,10 +30,14 @@
     <string name="revenue_last_week">Выручка за прошлую неделю</string>
     <string name="category_last_week">%1$s последняя неделя</string>
 
-    <string name="forgot_password">Забыли пароль?</string>
+    <string name="forgot_password_question">Забыли пароль?</string>
+    <string name="forgot_password">Забыли пароль</string>
     <string name="next">Cледующий</string>
+    <string name="dont_have_an_account">Нет аккаунта?</string>
+    <string name="or_sign_up_with">или зарегистрируйтесь с помощью</string>
 
     <!--  Button  -->
+    <string name="btn_next_step">Следующий шаг</string>
     <string name="btn_yes_end_session">Да, завершить сеанс</string>
     <string name="btn_save">Сохранить</string>
     <string name="btn_cancel">Отмена</string>

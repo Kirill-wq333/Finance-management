@@ -1,6 +1,8 @@
 package com.example.financemanagement.ui.presentation.feature.launch.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -59,12 +62,21 @@ fun LaunchScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Content(
-                    onLogIn = { vm.setEvent(
-                        LaunchScreenContract.Event.OnLoginSelected(route = AppRoutes.ONBOARDING)
-                    ) },
-                    onSignUp = {  vm.setEvent(
-                        LaunchScreenContract.Event.OnRegisterSelected(route = AppRoutes.ONBOARDING)
-                    ) }
+                    onLogIn = {
+                        vm.setEvent(
+                            LaunchScreenContract.Event.OnLoginSelected(route = AppRoutes.ONBOARDING)
+                        )
+                    },
+                    onSignUp = {
+                        vm.setEvent(
+                            LaunchScreenContract.Event.OnRegisterSelected(route = AppRoutes.ONBOARDING)
+                        )
+                    },
+                    onForgotPassword = {
+                        vm.setEvent(
+                            LaunchScreenContract.Event.OnForgotPasswordSelected(route = AppRoutes.ONBOARDING)
+                        )
+                    }
                 )
             }
         }
@@ -75,7 +87,8 @@ fun LaunchScreen(
 private fun Content(
     modifier: Modifier = Modifier,
     onLogIn: () -> Unit,
-    onSignUp: () -> Unit
+    onSignUp: () -> Unit,
+    onForgotPassword: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -93,13 +106,20 @@ private fun Content(
             onFirstClickBtn = onLogIn,
             onSecondClickBtn = onSignUp,
             spacer = 12.dp,
-            secondBtnText =  R.string.btn_sign_up
+            secondBtnText = R.string.btn_sign_up
         )
         Spacer(modifier = Modifier.height(1.dp))
+
         Text(
-            text = stringResource(R.string.forgot_password),
+            text = stringResource(R.string.forgot_password_question),
             color = MaterialTheme.colorScheme.outline,
-            style = FinanceMTypography.labelLarge
+            style = FinanceMTypography.labelLarge,
+            modifier = Modifier
+                .clickable(
+                    onClick = onForgotPassword,
+                    indication = null,
+                    interactionSource = remember { MutableInteractionSource() }
+                )
         )
     }
 }

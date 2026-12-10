@@ -44,7 +44,6 @@ dependencies {
 
     implementation (libs.hilt.android)
     implementation(libs.firebase.firestore.ktx)
-    kapt (libs.hilt.compiler)
 
     // Для поддержки ViewModel с Hilt
     implementation (libs.hilt.navigation.compose)
@@ -69,6 +68,12 @@ dependencies {
     implementation(libs.androidx.dataStore)
     kapt(libs.room.compiler)
 
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+
+    implementation(libs.facebook.android.sdk)
+    implementation(libs.google.firebase.auth.ktx)
+//    implementation(libs.androidx.credentials.googleid)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.googleid)
 }

@@ -3,10 +3,12 @@ package com.example.financemanagement.ui.presentation.feature.launch.viewmodel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ui.storage.preferences.AppPreferencesImpl
 import com.example.financemanagement.ui.core.viewmodel.BaseViewModel
+import com.example.financemanagement.ui.presentation.approutes.AppRoutes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class LaunchViewModel @Inject constructor(
@@ -16,8 +18,8 @@ class LaunchViewModel @Inject constructor(
     override fun setInitialState(): LaunchScreenContract.State = LaunchScreenContract.State.Content
 
     init {
-        viewModelScope.launch {
-            delay(1500)
+        viewModelScope.launch(dispatcher) {
+            delay(1500.milliseconds)
             setState(LaunchScreenContract.State.Content)
         }
     }
@@ -25,14 +27,20 @@ class LaunchViewModel @Inject constructor(
     override fun handleEvent(event: LaunchScreenContract.Event) {
         when (event) {
             is LaunchScreenContract.Event.OnLoginSelected -> {
-                viewModelScope.launch {
-                    appPreferences.saveAuthDestination(AuthDestination.LOGIN)
+                viewModelScope.launch(dispatcher) {
+                    appPreferences.saveAuthDestination(AppRoutes.LOGIN)
                 }
                 setEffect { LaunchScreenContract.Effect.NavigateToOnboarding(event.route) }
             }
             is LaunchScreenContract.Event.OnRegisterSelected -> {
-                viewModelScope.launch {
-                    appPreferences.saveAuthDestination(AuthDestination.REGISTER)
+                viewModelScope.launch(dispatcher) {
+                    appPreferences.saveAuthDestination(AppRoutes.REGISTER)
+                }
+                setEffect { LaunchScreenContract.Effect.NavigateToOnboarding(event.route) }
+            }
+            is LaunchScreenContract.Event.OnForgotPasswordSelected -> {
+                viewModelScope.launch(dispatcher) {
+                    appPreferences.saveAuthDestination(AppRoutes.FORGOT_PASSWORD)
                 }
                 setEffect { LaunchScreenContract.Effect.NavigateToOnboarding(event.route) }
             }

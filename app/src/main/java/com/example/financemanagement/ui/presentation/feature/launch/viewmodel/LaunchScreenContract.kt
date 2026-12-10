@@ -4,16 +4,13 @@ import com.example.financemanagement.ui.core.viewmodel.ViewEffect
 import com.example.financemanagement.ui.core.viewmodel.ViewEvent
 import com.example.financemanagement.ui.core.viewmodel.ViewState
 
-object AuthDestination {
-    const val LOGIN = "login"
-    const val REGISTER = "register"
-}
 
 object LaunchScreenContract {
 
     sealed interface Event : ViewEvent {
         data class OnLoginSelected(val route: String) : Event
         data class OnRegisterSelected(val route: String) : Event
+        data class OnForgotPasswordSelected(val route: String): Event
     }
 
     sealed interface State : ViewState {

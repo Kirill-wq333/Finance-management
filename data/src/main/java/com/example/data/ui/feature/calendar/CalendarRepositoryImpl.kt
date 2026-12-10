@@ -8,7 +8,7 @@ import com.example.domain.ui.feature.calendar.model.MonthCalendar
 import com.example.domain.ui.feature.calendar.repository.CalendarRepository
 import javax.inject.Inject
 
-class CalendarRepositoryimpl @Inject constructor(
+class CalendarRepositoryImpl @Inject constructor(
     private val apiService: CalendarApiService
 ) : CalendarRepository {
 

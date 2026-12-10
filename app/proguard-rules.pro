@@ -11,6 +11,10 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# Сохраняем синтетические лямбда-методы для NetworkModule
+-keepclassmembers class com.example.data.ui.network.di.NetworkModule {
+    static synthetic *** $r8$lambda$*(...);
+}
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.

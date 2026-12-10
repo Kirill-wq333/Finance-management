@@ -35,6 +35,12 @@ object FinanceTheme {
 // outlineVariant - l=lettersAndIcons d=backLightMode
 // surfaceTint - l=backLightMode d=White
 // surface - l=greenBar d=mainGreen
+// onSurface - l=backLightMode d=lettersAndIcons
+// inverseSurface - l=blueBtn d=mainGreen
+// scrim - l=backDarkMode d=backLightMode
+// secondary - l=backLightMode d=backDarkMode
+// onSecondary - l=mainGreen d=backDarkMode
+// secondaryContainer - l=greenBar d=lightGreen
 
 private val LightColorScheme = lightColorScheme(
     primary = FinanceTheme.mainGreen,
@@ -52,10 +58,11 @@ private val LightColorScheme = lightColorScheme(
     surfaceTint = FinanceTheme.backLightMode,
     surface = FinanceTheme.greenBar,
     onSurface = FinanceTheme.backLightMode,
+    inverseSurface = FinanceTheme.blueBtn,
     scrim = FinanceTheme.backDarkMode,
     secondary = FinanceTheme.backLightMode,
     onSecondary = FinanceTheme.mainGreen,
-    secondaryContainer = FinanceTheme.greenBar
+    secondaryContainer = FinanceTheme.greenBar,
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -74,10 +81,11 @@ private val DarkColorScheme = darkColorScheme(
     surfaceTint = Color.White,
     surface = FinanceTheme.mainGreen,
     onSurface = FinanceTheme.lettersAndIcons,
+    inverseSurface = FinanceTheme.mainGreen,
     scrim = FinanceTheme.backLightMode,
     secondary = FinanceTheme.backDarkMode,
     onSecondary = FinanceTheme.backDarkMode,
-    secondaryContainer = FinanceTheme.lightGreen
+    secondaryContainer = FinanceTheme.lightGreen,
 )
 val LocalFinanceColorScheme = staticCompositionLocalOf { LightColorScheme }
 @Composable

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "440921444294",
+    "project_id": "test-711d3a63",
+    "storage_bucket": "test-711d3a63.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:440921444294:android:691a8d9a8bcf02f96aecc7",
+        "android_client_info": {
+          "package_name": "com.example.financemanagement"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "440921444294-u6g32ob1fd2ib50sfaojgsj1taskaqeg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.financemanagement",
+            "certificate_hash": "0d900a247b9d120eece0647db59415ed27eade9f"
+          }
+        },
+        {
+          "client_id": "440921444294-oq26derk1hg06j15bkokq3k56sn7c6qh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIWxCyP_sEiZ0tbVwiDqoPtWgHv1nUFKo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "440921444294-oq26derk1hg06j15bkokq3k56sn7c6qh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

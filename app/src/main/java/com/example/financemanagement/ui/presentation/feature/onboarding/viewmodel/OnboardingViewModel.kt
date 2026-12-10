@@ -4,7 +4,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.ui.storage.preferences.AppPreferencesImpl
 import com.example.financemanagement.ui.core.viewmodel.BaseViewModel
 import com.example.financemanagement.ui.presentation.approutes.AppRoutes
-import com.example.financemanagement.ui.presentation.feature.launch.viewmodel.AuthDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -37,15 +36,16 @@ class OnboardingViewModel @Inject constructor(
     }
 
     private fun navigateToAuthScreen() {
-        viewModelScope.launch {
+        viewModelScope.launch(dispatcher) {
 
-            delay(6000.milliseconds)
+            delay(1500.milliseconds)
 
             val savedDestination = appPreferences.getAuthDestination()
 
             val route = when (savedDestination) {
-                AuthDestination.REGISTER -> AppRoutes.REGISTER
-                AuthDestination.LOGIN -> AppRoutes.LOGIN
+                AppRoutes.REGISTER -> AppRoutes.REGISTER
+                AppRoutes.LOGIN -> AppRoutes.LOGIN
+                AppRoutes.FORGOT_PASSWORD -> AppRoutes.FORGOT_PASSWORD
                 else -> AppRoutes.LOGIN
             }
 

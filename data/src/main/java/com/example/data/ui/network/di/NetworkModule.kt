@@ -2,6 +2,7 @@ package com.example.data.ui.network.di
 
 import android.content.Context
 import com.chuckerteam.chucker.api.ChuckerInterceptor
+import com.example.data.ui.feature.auth.datasource.AuthApiServices
 import com.example.data.ui.network.interceptor.AuthTokenInterceptor
 import com.example.data.ui.storage.tokenprovider.TokenProvider
 import com.google.gson.Gson
@@ -24,6 +25,13 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 class NetworkModule {
+
+
+    @Provides
+    @Singleton
+    fun provideAuthApiServices(retrofit: Retrofit): AuthApiServices {
+        return retrofit.create(AuthApiServices::class.java)
+    }
 
     @Provides
     @Singleton
@@ -100,7 +108,7 @@ class NetworkModule {
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("http://localhost:4000/api/")
+            .baseUrl("http://192.168.1.118:4000/api/")
             .addConverterFactory(GsonConverterFactory.create())
             .client(okHttpClient)
             .build()
